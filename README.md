@@ -63,22 +63,23 @@ enlace: https://medio.pe/nota   # opcional
 ---
 titulo: Nombre del documental
 descripcion: Breve descripción.
-video: https://www.youtube.com/watch?v=XXXX   # opcional: YouTube, Vimeo o Cloudflare Stream (enlace "Watch" del video)
+video: https://www.youtube.com/watch?v=XXXX   # opcional: YouTube, Vimeo o un video propio (/videos/<archivo>.mp4, ver abajo)
 imagen: ../../assets/documentales/foto.jpg    # opcional, si no hay video
 orden: 5
 ---
 ```
 
-#### Subir un video a Cloudflare Stream
+#### Subir un video propio (Cloudflare R2)
 
-Los videos propios (microdocumentales, minitalleres) se alojan en Cloudflare Stream (plan Starter Bundle, US$5/mes).
-Con el token en `.dev.vars` (ver `.env.example`):
+Los videos propios (microdocumentales, minitalleres) no van en el repo (Pages acepta archivos de hasta 25 MB): se guardan en el bucket de R2 `entrejaranas-videos` (plan gratuito: 10 GB, sin costo por reproducciones) y los entrega `functions/videos/[[ruta]].ts` en `/videos/<archivo>.mp4`. Para agregar uno:
 
 ```
-python3 herramientas/stream/subir.py "ruta/al/video.mp4" "Nombre del video"
+herramientas/videos/subir.sh "ruta/al/original.mp4" documental-6-nombre
 ```
 
-Imprime el enlace que va en el campo `video` del `.md`. Con `--listar` muestra los videos ya subidos y sus enlaces.
+Lo convierte a 720p (~2,3 Mbps, empieza a reproducirse sin bajarse entero), lo sube y dice qué poner en el `.md`: `video: /videos/documental-6-nombre.mp4`. La `imagen` de la ficha se usa como portada antes de dar play. Para ver lo que hay en el bucket: `npx wrangler r2 object list entrejaranas-videos --remote` (o en el panel de Cloudflare → R2).
+
+Hasta el 2/12/2026 los videos estaban en Cloudflare Stream; las copias que se bajaron de ahí están fuera del repo, en la carpeta de respaldo de quien hizo la migración.
 
 ### Agregar una nueva promesa al mapa
 
