@@ -3,6 +3,8 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const enlace = () => z.url({ protocol: /^https?$/ });
+// Video: enlace de YouTube o Vimeo, o uno propio guardado en R2 (/videos/<archivo>.mp4, ver README)
+const video = () => z.union([enlace(), z.string().regex(/^\/videos\/[a-z0-9][a-z0-9-]*\.(mp4|webm)$/)]);
 
 // Cada colección es una carpeta dentro de src/content/.
 // Para agregar contenido basta con crear un archivo nuevo en la carpeta.
@@ -33,8 +35,7 @@ const documentales = defineCollection({
       descripcion: z.string(),
       // Portada; se muestra mientras no haya video
       imagen: image().optional(),
-      // Enlace de YouTube o Vimeo
-      video: enlace().optional(),
+      video: video().optional(),
       orden: z.number().default(0),
     }),
 });
@@ -49,7 +50,7 @@ const talleres = defineCollection({
       descripcion: z.string(),
       // Portada; se muestra antes de dar play (o en lugar del video si todavía no hay)
       imagen: image().optional(),
-      video: enlace().optional(),
+      video: video().optional(),
       // Orden dentro de su taller: 1, 2, 3…
       orden: z.number().default(0),
     }),

@@ -3,5 +3,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "entrejaranas",
   "pages_build_output_dir": "./dist",
-  "compatibility_date": "2026-09-01"
+  "compatibility_date": "2026-09-01",
+  // Videos propios: bucket de R2 que entrega functions/videos/[[ruta]].ts en /videos/<archivo>
+  "r2_buckets": [{ "binding": "VIDEOS", "bucket_name": "entrejaranas-videos" }]
 }
